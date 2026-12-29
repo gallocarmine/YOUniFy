@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -75,6 +76,24 @@ public class SecurityConfig {
                                 "/api/auth/resend/2FA",
                                 "/api/auth/refresh"
                         ).anonymous()
+                        .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/favicon.png",
+                                "/manifest.json",
+                                "/assets/**",
+                                "/icons/**",
+                                "/login",
+                                "/auth",
+                                "/2fa",
+                                "/logout",
+                                "/thread",
+                                "/thread/**",
+                                "/events",
+                                "/match",
+                                "/profile",
+                                "/notifications"
+                        ).permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )

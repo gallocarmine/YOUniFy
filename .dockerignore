@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.vscode
+.DS_Store
+**/.DS_Store
+frontend/node_modules
+frontend/dist
+backend/target
+.env
+**/.env
+*.log
+**/*.log

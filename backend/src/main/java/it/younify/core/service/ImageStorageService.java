@@ -33,6 +33,9 @@ public class ImageStorageService {
     @Value("${minio.bucket-name}")
     private String bucketName;
 
+    @Value("${minio.enabled:true}")
+    private boolean minioEnabled;
+
     /**
      * Uploads an image to the object storage.
      * <p>
@@ -46,6 +49,10 @@ public class ImageStorageService {
      * @throws FileStorageException if an error occurs during the upload process.
      */
     public String uploadImage(MultipartFile file, String filename, String subFolder){
+
+        if (!minioEnabled) {
+            throw new FileStorageException("Object storage is disabled", "STORAGE_DISABLED");
+        }
 
         try{
 
@@ -79,6 +86,10 @@ public class ImageStorageService {
      */
     public void deleteImage(String objectName) {
 
+        if (!minioEnabled) {
+            return;
+        }
+
         if (objectName == null || objectName.isBlank()) {
 
             throw new FileStorageException("File is null or empty","FILE_NOT_VALID");
@@ -110,9 +121,8 @@ public class ImageStorageService {
      */
     public String getPresignedUrl(String fileName){
 
-        if(fileName == null || fileName.isBlank()){
-
-           throw new FileStorageException("File is null or empty", "FILE_NOT_VALID");
+        if (!minioEnabled || fileName == null || fileName.isBlank()) {
+            return null;
         }
 
         try{
