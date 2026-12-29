@@ -40,3 +40,4 @@ build/
 
 ### Node ###
 node_modules/
+frontend/dist/
